@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('About Us')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header('about')}"></header>
+
+<main>
+  <h2>About <span th:text="${business.name()}">Borgs Motors</span></h2>
+
+  <div class="card about reveal">
+    <img class="ban" th:src="@{/images/about-banner.jpg}" th:alt="${business.fullName()}">
+    <p th:text="${business.about()}">About text</p>
+  </div>
+
+  <div class="two">
+    <div class="card reveal">
+      <b>Business information</b>
+      <ul class="info">
+        <li><span>🏪 Business</span><strong th:text="${business.fullName()}">Name</strong></li>
+        <li><span>📍 Based in</span><strong th:text="${business.city()}">Davao City</strong></li>
+        <li><span>🕘 Hours</span><strong th:text="${business.hours()}">Hours</strong></li>
+        <li><span>📞 Contact</span><strong th:text="${business.phone()}">Phone</strong></li>
+        <li><span>👍 Facebook</span><strong th:text="${business.facebook()}">Page</strong></li>
+      </ul>
+    </div>
+    <div class="card reveal">
+      <b>How ordering works</b>
+      <p class="mut">Choose products on this website and send an order request with your name and contact number. A Borgs Motors branch contacts you to confirm availability, payment and pickup. The website does not process online payments or approve orders automatically.</p>
+      <a class="btn" th:href="@{/branches}">Find a branch</a>
+    </div>
+  </div>
+
+  <h2 class="reveal">What we offer</h2>
+  <div class="chips reveal">
+    <span class="chip" th:each="s : ${business.services()}" th:text="${s}">Service</span>
+  </div>
+
+  <h2 class="reveal">Brands we serve</h2>
+  <div class="chips reveal">
+    <span class="chip brand" th:each="b : ${business.brands()}" th:text="${b}">Brand</span>
+  </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

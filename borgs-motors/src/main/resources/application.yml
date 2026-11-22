@@ -1,0 +1,67 @@
+spring:
+  application:
+    name: borgs-motors
+  thymeleaf:
+    cache: false
+
+server:
+  port: 8080
+
+# ------------------------------------------------------------------
+# Business content (Canoy's pages). Edit the text here, no code needed.
+# Items marked TODO are placeholders until Borgs Motors supplies them.
+# ------------------------------------------------------------------
+borgs:
+  business:
+    name: "Borgs Motors"
+    full-name: "Borgs Motorcycle Parts & Accessories"
+    tagline: "Ride ready. Request your parts online."
+    intro: "Browse motorcycle parts, riding gear and accessories, then send an order request. Our Davao City branches will contact you to confirm availability, payment and pickup."
+    about: "Borgs Motorcycle Parts & Accessories is a neighborhood motorcycle shop serving riders in Davao City with dependable parts, gear and honest service. This website lets you browse our products, prepare an order request and find the branch nearest you, without waiting in line."
+    phone: "0956-150-6729"
+    facebook: "Borgs Motor Parts"
+    hours: "Mon–Sat, 8:00 AM – 6:00 PM"
+    city: "Davao City"
+    brands:
+      - Honda
+      - Kawasaki
+      - Yamaha
+      - Suzuki
+      - Motorstar
+      - Rusi
+      - Kymco
+      - SYM
+      - MV Agusta
+      - TVS
+      - KTM
+      - Bajaj
+    services:
+      - Parts
+      - Accessories
+      - Riding gear
+      - Maintenance
+      - Parts installation
+      - Motorcycle repairs
+      - Reconditioning
+      - Overhaul
+
+  # The three Davao City branches. Branch 1 comes from the sample site;
+  # TODO: replace Branch 2 and Branch 3 with the real details from the owner.
+  # Every field except "name" is optional and simply hidden when left out.
+  branches:
+    - name: "Borgs Motors – Matina Aplaya"
+      address: "Matina Aplaya, Davao City"
+      phone: "0956-150-6729"
+      hours: "Mon–Sat, 8:00 AM – 6:00 PM"
+      map-url: "https://www.google.com/maps/search/?api=1&query=Borgs+Motorcycle+Parts+Matina+Aplaya+Davao+City"
+    - name: "Borgs Motors – Branch 2 (name to be confirmed)"
+    - name: "Borgs Motors – Branch 3 (name to be confirmed)"
+
+  # Category tiles on the Home page (they link to the catalog page).
+  categories:
+    - { name: "Oils & Fluids", icon: "🛢️" }
+    - { name: "Parts",         icon: "⚙️" }
+    - { name: "Tires",         icon: "🛞" }
+    - { name: "Riding Gear",   icon: "🪖" }
+    - { name: "Accessories",   icon: "📱" }
+    - { name: "Services",      icon: "🔧" }
