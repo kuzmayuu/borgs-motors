@@ -15,7 +15,7 @@
   <artifactId>borgs-motors</artifactId>
   <version>0.0.1-SNAPSHOT</version>
   <name>borgs-motors</name>
-  <description>Borgs Motors website (CIT-U group project)</description>
+  <description>Borgs Motors website: Spring Boot API + React frontend (CIT-U group project)</description>
 
   <properties>
     <java.version>17</java.version>
@@ -28,7 +28,13 @@
     </dependency>
     <dependency>
       <groupId>org.springframework.boot</groupId>
-      <artifactId>spring-boot-starter-thymeleaf</artifactId>
+      <artifactId>spring-boot-starter-data-jpa</artifactId>
+    </dependency>
+    <!-- XAMPP ships MariaDB, so the MariaDB driver is the safest match -->
+    <dependency>
+      <groupId>org.mariadb.jdbc</groupId>
+      <artifactId>mariadb-java-client</artifactId>
+      <scope>runtime</scope>
     </dependency>
     <dependency>
       <groupId>org.springframework.boot</groupId>
@@ -39,6 +45,12 @@
     <dependency>
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-starter-test</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <!-- tests run on an in-memory DB so they do not need XAMPP -->
+    <dependency>
+      <groupId>com.h2database</groupId>
+      <artifactId>h2</artifactId>
       <scope>test</scope>
     </dependency>
   </dependencies>

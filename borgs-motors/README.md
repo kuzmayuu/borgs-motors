@@ -1,37 +1,49 @@
-# Borgs Motors Website (Spring Boot)
+# Borg's Motors Website
 
-Group project: Canoy, Go, Repolidon (CIT-U). This repo currently contains **Canoy's module**:
-Home, About Us and Branch Information.
+CIT-U group project: Canoy, Go, Repolidon.
+**Spring Boot (Java) API + React (.jsx) frontend + XAMPP MariaDB/MySQL database.**
 
-## Run
-Requires JDK 17+ and Maven (or open the folder in IntelliJ / Eclipse / VS Code with the Java extension).
+This repo currently contains **Canoy's module**: Home, About Us and Branch Information.
 
-    mvn spring-boot:run
+```
+borgs-motors/
+  pom.xml, src/        Spring Boot backend (API on http://localhost:8080)
+  frontend/            React + Vite app (http://localhost:5173)
+```
 
-Open http://localhost:8080
+## Run it
+1. **XAMPP:** open the Control Panel and **Start MySQL**. In phpMyAdmin (http://localhost/phpmyadmin) create a database
+   `borgs_motors` with collation `utf8mb4_general_ci` (the app can also create it automatically).
+2. **Backend:** open the folder in IntelliJ and run `BorgsMotorsApplication`, or `mvn spring-boot:run`.
+   On the first run it creates the tables and fills them with the client's info.
+   Check http://localhost:8080/api/branches and http://localhost:8080/api/business
+3. **Frontend** (needs Node.js 18+ from nodejs.org):
+   ```
+   cd frontend
+   npm install
+   npm run dev
+   ```
+   Open http://localhost:5173
 
-| URL         | Page                |
-|-------------|---------------------|
-| `/`         | Home                |
-| `/about`    | About Us            |
-| `/branches` | Branch Information  |
+If the DB uses a root password, change `spring.datasource.password` in `src/main/resources/application.properties`.
 
-## Where to edit content
-All business text, the brand/service lists and the three branches are in
-`src/main/resources/application.yml` (no code changes needed).
-**TODO:** fill in the real details for Branch 2 and Branch 3 (and the exact Google Maps pin for Branch 1).
+## API (Canoy)
+| Endpoint | Returns |
+|---|---|
+| `GET /api/business` | company info, About Us paragraphs, contact numbers |
+| `GET /api/branches` | the three Davao City branches |
+
+Tables: `business_info`, `contact_numbers`, `branches`. Edit the text in phpMyAdmin (or the seed data in `config/DataInitializer.java` before the first run).
 
 ## For Go and Repolidon
-* Shared layout: `templates/fragments/layout.html`. In your own page use:
+* Routes live in `frontend/src/App.jsx`. Add yours inside the `<Route element={<Layout />}>` block:
+  Go -> `products`, `cart`; Repolidon -> `checkout`.
+* `components/Layout.jsx` is the shared header/footer. Go: pass the real cart count to its `cartCount` prop.
+* Shared styles are in `src/styles.css` (`.card .btn .grid .row .tag .price .mut`).
+* Fetch data with `useFetch('/api/...')` from `src/hooks.js`. Vite forwards `/api` to Spring Boot.
+* Backend: put your entities in `model/`, repositories in `repository/` and controllers in `controller/` (own classes, so merges stay clean).
+* Home category tiles link to `/products?category=<name>`.
 
-      <head th:replace="~{fragments/layout :: head('Products')}"></head>
-      <header th:replace="~{fragments/layout :: header('products')}"></header>
-      ... your content ...
-      <footer th:replace="~{fragments/layout :: footer}"></footer>
-      <th:block th:replace="~{fragments/layout :: scripts}"></th:block>
-
-  `header(...)` takes `home | products | branches | about | cart` to highlight the active link.
-* Agreed nav links: `/`, `/products`, `/branches`, `/about`, `/cart`. Go: update `<span id="cart-count">` for the cart badge.
-* Shared CSS classes in `static/css/style.css`: `.card .btn .grid .row .tag .price .mut`.
-* The Home page category tiles link to `/products?category=<name>`. Go can read the `category` request parameter (or ignore it).
-* Put your controllers/services in their own classes under `com.borgsmotors` so merges stay clean.
+## Notes
+* Branch hours were not in the client's notes, so the page shows "To be confirmed". Add them to the `hours` column of `branches`.
+* Tests (`mvn test`) use an in-memory H2 database, so they do not need XAMPP.
