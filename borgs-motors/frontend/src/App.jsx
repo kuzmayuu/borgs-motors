@@ -5,11 +5,9 @@ import Home from './pages/Home'
 import About from './pages/About'
 import Branches from './pages/Branches'
 import NotFound from './pages/NotFound'
+import CheckoutPage from './features/orders/CheckoutPage'
+import OrderReviewPage from './features/orders/OrderReviewPage'
 
-/* Agreed page names / routes: /, /products, /branches, /about, /cart, /checkout
-   Canoy: Home, About, Branches.
-   Go: add <Route path="products" .../> and <Route path="cart" .../> below.
-   Repolidon: add <Route path="checkout" .../> below. */
 export default function App() {
   return (
     <BrowserRouter>
@@ -19,6 +17,8 @@ export default function App() {
             <Route index element={<Home />} />
             <Route path="about" element={<About />} />
             <Route path="branches" element={<Branches />} />
+            <Route path="checkout" element={<CheckoutPage />} />
+            <Route path="admin/orders" element={<OrderReviewPage />} />
             <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>
