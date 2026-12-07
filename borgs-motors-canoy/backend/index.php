@@ -26,7 +26,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'OPTIONS') {
 
 // ---- Never leak PHP errors as HTML; always answer with JSON ----
 set_exception_handler(function (Throwable $e) use ($config): void {
-    error_log($e);
+    error_log((string) $e);
     json_response(['error' => 'Server error', 'detail' => $config['debug'] ? $e->getMessage() : null], 500);
 });
 
@@ -34,7 +34,7 @@ $router = new Router();
 
 // ---- Routes: each member keeps their own file ----
 require __DIR__ . '/routes/canoy.php';        // Canoy: business info + branches
-// require __DIR__ . '/routes/go.php';        // Go: products + cart
+require __DIR__ . '/routes/go.php';           // Go: products + cart
 // require __DIR__ . '/routes/repolidon.php'; // Repolidon: orders
 
 $router->dispatch($_SERVER['REQUEST_METHOD'] ?? 'GET', $_SERVER['REQUEST_URI'] ?? '/');
