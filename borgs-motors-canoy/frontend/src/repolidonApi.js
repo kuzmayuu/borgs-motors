@@ -1,0 +1,48 @@
+import axios from 'axios'
+
+/* Repolidon's API calls (checkout + admin). Same base URL as api.js, but it sends the admin login cookie.
+   Open the site at http://localhost:5173 (not 127.0.0.1) so the cookie is sent. */
+const api = axios.create({
+  baseURL: import.meta.env.VITE_API_URL ?? 'http://localhost/borgs-api',
+  timeout: 10000,
+  withCredentials: true,
+})
+
+// If the admin session ends while using an admin page, go back to the login page.
+api.interceptors.response.use(
+  (r) => r,
+  (error) => {
+    const url = error.config?.url || ''
+    if (
+      error.response?.status === 401 &&
+      !url.startsWith('/admin/login') &&
+      !url.startsWith('/admin/me') &&
+      window.location.pathname.startsWith('/admin') &&
+      window.location.pathname !== '/admin/login'
+    ) {
+      window.location.assign('/admin/login')
+    }
+    return Promise.reject(error)
+  },
+)
+
+export function errorMessage(e, fallback = 'Something went wrong. Please try again.') {
+  if (e?.response) return e.response.data?.message || fallback
+  return 'Cannot reach the server. Is XAMPP (Apache + MySQL) running?'
+}
+
+/* ---- public ---- */
+// payload: { customerName, contactNumber, items: [{ productId, quantity }] } -> { reference_number }
+export const placeOrder = (payload) => api.post('/orders', payload).then((r) => r.data.data)
+
+/* ---- admin ---- */
+export const adminLogin = (username, password) => api.post('/admin/login', { username, password }).then((r) => r.data.data)
+export const adminLogout = () => api.post('/admin/logout').then((r) => r.data.data)
+export const adminMe = () => api.get('/admin/me').then((r) => r.data.data)
+
+export const getAdminOrders = (params) => api.get('/admin/orders', { params }).then((r) => r.data.data)
+export const updateAdminOrder = (id, fields) => api.put(`/admin/orders/${id}`, fields).then((r) => r.data.data)
+
+// resolves to { data: [...products], meta: { total, page, pages, per_page } }
+export const getAdminProducts = (params) => api.get('/admin/products', { params }).then((r) => r.data)
+export const updateAdminProduct = (id, fields) => api.put(`/admin/products/${id}`, fields).then((r) => r.data.data)

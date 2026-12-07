@@ -16,6 +16,7 @@ $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
 if (in_array($origin, $config['allowed_origins'], true)) {
     header("Access-Control-Allow-Origin: $origin");
     header('Vary: Origin');
+    header('Access-Control-Allow-Credentials: true'); // Repolidon: the admin login cookie needs this
     header('Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS');
     header('Access-Control-Allow-Headers: Content-Type, Authorization');
 }
@@ -35,6 +36,6 @@ $router = new Router();
 // ---- Routes: each member keeps their own file ----
 require __DIR__ . '/routes/canoy.php';        // Canoy: business info + branches
 require __DIR__ . '/routes/go.php';           // Go: products + cart
-// require __DIR__ . '/routes/repolidon.php'; // Repolidon: orders
+require __DIR__ . '/routes/repolidon.php';    // Repolidon: orders + admin
 
 $router->dispatch($_SERVER['REQUEST_METHOD'] ?? 'GET', $_SERVER['REQUEST_URI'] ?? '/');
