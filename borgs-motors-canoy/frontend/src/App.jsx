@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { BusinessProvider } from './BusinessContext'
 import { CartProvider, useCart } from './CartContext'
 import Layout from './components/Layout'
@@ -9,12 +9,19 @@ import NotFound from './pages/NotFound'
 import Catalog from './pages/Catalog'
 import Product from './pages/Product'
 import Cart from './pages/Cart'
+import Checkout from './pages/Checkout'
+import ProtectedRoute from './components/ProtectedRoute'
+import AdminLayout from './pages/admin/AdminLayout'
+import AdminLogin from './pages/admin/Login'
+import AdminOrders from './pages/admin/AdminOrders'
+import AdminProducts from './pages/admin/AdminProducts'
+import './repolidon.css'
 
 /* Agreed page names / routes: /, /products, /branches, /about, /cart, /checkout
    Canoy: Home, About, Branches.
    Go: Catalog (/products), Product (/products/:id), Cart (/cart), CartContext.
-   Repolidon: add <Route path="checkout" .../> below. Read the cart from localStorage "cart"
-   ([{ productId, name, price, quantity }]) and remove that key after a successful order. */
+   Repolidon: Checkout (/checkout) and the admin area (/admin/login, /admin/orders, /admin/products).
+   The admin area is NOT linked from the public navigation: admins type /admin/login. */
 
 /** Shared layout with the real cart count in the header (Go). */
 function ShopLayout() {
@@ -35,7 +42,18 @@ export default function App() {
               <Route path="products" element={<Catalog />} />
               <Route path="products/:id" element={<Product />} />
               <Route path="cart" element={<Cart />} />
+              <Route path="checkout" element={<Checkout />} />
               <Route path="*" element={<NotFound />} />
+            </Route>
+
+            {/* Admin area: its own pages, no public header or footer */}
+            <Route path="admin/login" element={<AdminLogin />} />
+            <Route path="admin" element={<ProtectedRoute />}>
+              <Route element={<AdminLayout />}>
+                <Route index element={<Navigate to="orders" replace />} />
+                <Route path="orders" element={<AdminOrders />} />
+                <Route path="products" element={<AdminProducts />} />
+              </Route>
             </Route>
           </Routes>
         </CartProvider>
