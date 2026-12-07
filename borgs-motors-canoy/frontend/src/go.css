@@ -1,0 +1,109 @@
+/* Go's module: Products, Product details and Cart pages.
+   Follows the Borgs Motorcycle Brand & UI Guide (colors, fonts, buttons, product cards).
+   Everything is scoped to <main className="wrap">, which only Go's pages use, so Canoy's
+   and Repolidon's pages are not affected. The light look stays the same in dark mode on purpose. */
+.wrap{
+  --red:#E30613;--dark-red:#8B0000;--black:#000;--charcoal:#2A2A2A;--white:#fff;
+  --font-heading:'Exo 2',sans-serif;--font-body:'Montserrat',sans-serif;--font-accent:'Orbitron',sans-serif;
+  --go-bg:#f4f4f4;--go-line:#d9d9d9;--go-mut:#666;
+  max-width:1180px;color:var(--charcoal);font-family:var(--font-body);
+  /* light page background across the full width */
+  background:var(--go-bg);box-shadow:0 0 0 100vmax var(--go-bg);clip-path:inset(0 -100vmax);
+  color-scheme:light
+}
+.wrap h1,.wrap h2,.wrap h3{font-family:var(--font-heading);font-weight:800;color:var(--black)}
+.wrap h1{font-style:italic;text-transform:uppercase;font-size:clamp(1.6rem,4vw,2.2rem);letter-spacing:.5px;margin:4px 0 16px}
+.wrap h1::before{content:"//";color:var(--red);margin-right:10px;letter-spacing:-2px}
+.wrap h2{font-style:italic;text-transform:uppercase}
+.wrap h2::after{background:var(--red)}
+.wrap a{color:var(--charcoal)}
+.wrap .muted{color:var(--go-mut)}
+.wrap .error{background:#fde8ea;color:var(--dark-red);border-left:4px solid var(--red);padding:10px 14px;border-radius:6px}
+.wrap .ok-text{color:#1a7f37;font-weight:600}
+.wrap :focus-visible{outline:3px solid var(--red);outline-offset:2px}
+
+/* buttons: primary = red pill, secondary = black fill + red outline */
+.wrap .btn{background:var(--red);color:var(--white);border:2px solid var(--red);border-radius:999px;
+  font:700 .92rem var(--font-body);padding:10px 22px;text-align:center}
+.wrap .btn:hover:not(:disabled){background:var(--dark-red);border-color:var(--dark-red)}
+.wrap .btn.dark{background:var(--black);border-color:var(--red);color:var(--white)}
+.wrap .btn.dark:hover:not(:disabled){background:var(--charcoal);border-color:var(--red)}
+.wrap .btn.big{padding:13px 30px;font-size:1rem}
+.wrap .btn:disabled{background:#9a9a9a;border-color:#9a9a9a;cursor:not-allowed;transform:none}
+.wrap .link{background:none;border:0;color:var(--red);font:600 .92rem var(--font-body);cursor:pointer;padding:4px}
+.wrap .link:hover{text-decoration:underline}
+
+/* product cards: white surface, thin charcoal border, rounded; image, title, red price, red Add to Cart */
+.wrap .grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin:12px 0 24px}
+.wrap .card{background:var(--white);border:1px solid var(--charcoal);border-radius:12px;padding:0;overflow:hidden;
+  display:flex;flex-direction:column;color:var(--charcoal)}
+.wrap .card:hover{border-color:var(--red);box-shadow:0 8px 20px rgba(0,0,0,.12)}
+.wrap .thumb{display:block;background:var(--white);border-bottom:1px solid var(--go-line)}
+.wrap .thumb img{width:100%;aspect-ratio:4/3;object-fit:contain;display:block;background:var(--white);padding:10px}
+.wrap .cardbody{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1;text-align:center;align-items:center}
+.wrap .cardbody h3{font-size:1rem;margin:2px 0;flex:1;line-height:1.25}
+.wrap .cardbody h3 a{text-decoration:none;color:var(--black)}
+.wrap .cardbody h3 a:hover{color:var(--red)}
+.wrap .cardbody small{font-size:.75rem;color:var(--go-mut)}
+.wrap .cardbody .btn{margin-top:8px;width:100%}
+.wrap .cardbody .btn:not(:disabled)::before{content:"🛒 "}
+.wrap .price{font:800 1.15rem var(--font-accent);color:var(--red)}
+.wrap .price.big{font-size:1.9rem;margin:4px 0 8px}
+.wrap .pill{align-self:center;display:inline-block;font:700 .68rem var(--font-accent);letter-spacing:.3px;padding:3px 10px;border-radius:999px;margin:2px 0}
+.wrap .pill.ok{background:#dff5e3;color:#1a7f37}
+.wrap .pill.out{background:#fde8ea;color:var(--dark-red)}
+.wrap .skeleton{min-height:320px;background:linear-gradient(90deg,#e8e8e8,#f8f8f8,#e8e8e8);background-size:200% 100%;animation:go-sk 1.2s infinite;border-color:var(--go-line)}
+@keyframes go-sk{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.wrap .skeleton{animation:none}}
+
+/* catalog + filters */
+.catalog{display:grid;grid-template-columns:250px 1fr;gap:24px;align-items:start}
+.filters{background:var(--white);border:1px solid var(--charcoal);border-top:4px solid var(--red);border-radius:12px;padding:16px;
+  display:flex;flex-direction:column;gap:12px;position:sticky;top:80px}
+.filters label{display:flex;flex-direction:column;font:700 .8rem var(--font-body);gap:4px;color:var(--black)}
+.filters input,.filters select{padding:9px 10px;border:1px solid var(--go-line);border-radius:8px;font:500 .9rem var(--font-body);
+  width:100%;min-width:0;background:var(--white);color:var(--charcoal)}
+.filters input:focus,.filters select:focus{border-color:var(--red);outline:2px solid rgba(227,6,19,.25)}
+.filters .row{display:flex;gap:8px}
+.filters .row label{flex:1;min-width:0}
+.pager{display:flex;justify-content:center;align-items:center;gap:16px;margin:20px 0;font-family:var(--font-accent);font-size:.85rem}
+
+/* product details */
+.detail{display:grid;grid-template-columns:minmax(0,440px) 1fr;gap:32px;margin-bottom:30px;background:var(--white);
+  border:1px solid var(--charcoal);border-radius:12px;padding:20px}
+.detail>img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:10px;border:1px solid var(--go-line);background:var(--white);padding:12px}
+.detail h1{text-transform:none;font-style:normal;margin-top:0}
+.detail h1::before{content:none}
+.detail .pill{align-self:auto}
+.specs{border-collapse:collapse;margin:14px 0;min-width:280px}
+.specs th,.specs td{padding:7px 20px 7px 0;border-bottom:1px solid var(--go-line);text-align:left}
+.specs th{color:var(--go-mut);font-weight:600}
+.specs td{font-weight:600;color:var(--black)}
+.qty{display:inline-flex;align-items:center;gap:12px;margin:10px 16px 10px 0}
+.qty button{width:36px;height:36px;border-radius:50%;border:2px solid var(--charcoal);background:var(--white);color:var(--black);font-size:1.1rem;cursor:pointer}
+.qty button:hover:not(:disabled){border-color:var(--red);color:var(--red)}
+.qty button:disabled{opacity:.4;cursor:not-allowed}
+.qty span{font:800 1rem var(--font-accent);min-width:24px;text-align:center}
+
+/* cart */
+.cartgrid{display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:start}
+.line{display:flex;align-items:center;gap:14px;background:var(--white);border:1px solid var(--charcoal);border-radius:12px;padding:10px 14px;margin-bottom:10px;flex-wrap:wrap}
+.line a{color:var(--black);text-decoration:none}
+.line a:hover{color:var(--red)}
+.line img{width:64px;height:64px;object-fit:contain;border-radius:8px;border:1px solid var(--go-line);background:var(--white)}
+.grow{flex:1;min-width:160px}
+.summary{background:var(--black);color:var(--white);border-radius:12px;padding:20px;border-top:4px solid var(--red);position:sticky;top:80px}
+.summary h2{color:var(--white);margin-top:0;font-size:1.2rem}
+.summary h2::after{display:none}
+.summary p{display:flex;justify-content:space-between;margin:8px 0}
+.summary b{font-family:var(--font-accent)}
+.summary .total{border-top:1px solid #555;padding-top:10px;font-size:1.05rem;color:var(--red)}
+.summary .btn{width:100%;margin-top:8px}
+
+@media (max-width:800px){
+  .catalog,.detail,.cartgrid{grid-template-columns:1fr}
+  .filters,.summary{position:static}
+}
+
+/* remove the dark gap between Go's light pages and the footer */
+main.wrap + footer.ft{margin-top:0}
