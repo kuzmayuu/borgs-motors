@@ -1,12 +1,14 @@
 import { useEffect, useState } from "react";
 import { fetchOrders, updateStatus } from "./api";
 import { peso } from "./cart";
+import "./orders.css";
 
 const STATUSES = ["PENDING", "CONTACTED", "COMPLETED", "CANCELLED"];
 
 export default function OrderReviewPage() {
   const [orders, setOrders] = useState([]);
   const [open, setOpen] = useState(null);
+  const [filter, setFilter] = useState("ALL");
   const [error, setError] = useState("");
 
   const load = () =>
@@ -27,59 +29,95 @@ export default function OrderReviewPage() {
     load();
   };
 
+  const counts = STATUSES.reduce(
+    (acc, s) => ({ ...acc, [s]: orders.filter((o) => o.status === s).length }),
+    { ALL: orders.length }
+  );
+  const shown = filter === "ALL" ? orders : orders.filter((o) => o.status === filter);
+
   return (
-    <div style={{ maxWidth: 900, margin: "2rem auto", padding: 16 }}>
-      <h2>
-        Order Requests <button onClick={load}>Refresh</button>
-      </h2>
-      {error && <p style={{ color: "crimson" }}>{error}</p>}
-      {!error && !orders.length && <p>No order requests yet.</p>}
-      {orders.map((o) => (
-        <div
-          key={o.id}
-          style={{ border: "1px solid #ccc", borderRadius: 8, padding: 12, marginBottom: 10 }}
-        >
-          <div style={{ display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 8 }}>
+    <div className="bm-page">
+      <div className="bm-head">
+        <div>
+          <h1 className="bm-title">Order requests</h1>
+          <p className="bm-sub">Call each customer to confirm, then update the status.</p>
+        </div>
+        <button className="bm-btn bm-btn-secondary bm-btn-sm" onClick={load}>Refresh</button>
+      </div>
+
+      <div className="bm-chips">
+        {["ALL", ...STATUSES].map((s) => (
+          <button
+            key={s}
+            className={`bm-chip ${filter === s ? "is-active" : ""}`}
+            onClick={() => setFilter(s)}
+          >
+            {s === "ALL" ? "All" : s.charAt(0) + s.slice(1).toLowerCase()}
+            <span className="bm-num">{counts[s]}</span>
+          </button>
+        ))}
+      </div>
+
+      {error && <div className="bm-alert">{error}</div>}
+      {!error && !shown.length && <div className="bm-empty">No order requests here yet.</div>}
+
+      {shown.map((o) => (
+        <div key={o.id} className={`bm-order st-${o.status}`}>
+          <div className="bm-order-head">
             <div>
-              <strong>#{o.id} · {o.customerName}</strong>
-              <br />
-              <a href={`tel:${o.contactNumber}`}>{o.contactNumber}</a> ·{" "}
-              {new Date(o.createdAt).toLocaleString()}
+              <span className="bm-order-id">#{o.id}</span>
+              <span className="bm-order-name">{o.customerName}</span>
+              <div className="bm-order-meta">
+                <a className="bm-phone" href={`tel:${o.contactNumber}`}>{o.contactNumber}</a>
+                {" · "}
+                {new Date(o.createdAt).toLocaleString("en-PH", { dateStyle: "medium", timeStyle: "short" })}
+              </div>
             </div>
-            <div>
-              <strong>{peso(total(o))}</strong>{" "}
-              <select value={o.status} onChange={(e) => change(o.id, e.target.value)}>
+
+            <div className="bm-order-right">
+              <span className="bm-num">{peso(total(o))}</span>
+              <select
+                className="bm-select"
+                value={o.status}
+                onChange={(e) => change(o.id, e.target.value)}
+                aria-label={`Status for order ${o.id}`}
+              >
                 {STATUSES.map((s) => (
-                  <option key={s}>{s}</option>
+                  <option key={s} value={s}>{s}</option>
                 ))}
-              </select>{" "}
-              <button onClick={() => setOpen(open === o.id ? null : o.id)}>
+              </select>
+              <button
+                className="bm-btn bm-btn-secondary bm-btn-sm"
+                onClick={() => setOpen(open === o.id ? null : o.id)}
+              >
                 {open === o.id ? "Hide" : "Details"}
               </button>
             </div>
           </div>
 
           {open === o.id && (
-            <table width="100%" style={{ marginTop: 8 }}>
-              <thead>
-                <tr>
-                  <th align="left">Product</th>
-                  <th>Qty</th>
-                  <th align="right">Unit price</th>
-                  <th align="right">Subtotal</th>
-                </tr>
-              </thead>
-              <tbody>
-                {o.items.map((i) => (
-                  <tr key={i.id}>
-                    <td>{i.productName}</td>
-                    <td align="center">{i.quantity}</td>
-                    <td align="right">{peso(i.unitPrice)}</td>
-                    <td align="right">{peso(i.unitPrice * i.quantity)}</td>
+            <div className="bm-table-wrap">
+              <table className="bm-table">
+                <thead>
+                  <tr>
+                    <th>Product</th>
+                    <th className="r">Qty</th>
+                    <th className="r">Unit price</th>
+                    <th className="r">Subtotal</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {o.items.map((i) => (
+                    <tr key={i.id}>
+                      <td>{i.productName}</td>
+                      <td className="r bm-num">{i.quantity}</td>
+                      <td className="r bm-num">{peso(i.unitPrice)}</td>
+                      <td className="r bm-num">{peso(i.unitPrice * i.quantity)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           )}
         </div>
       ))}

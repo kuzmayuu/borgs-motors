@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { getCart, clearCart, cartTotal, peso } from "./cart";
 import { submitOrder } from "./api";
+import "./orders.css";
 
 export default function CheckoutPage() {
   const [cart] = useState(getCart());
@@ -42,7 +43,7 @@ export default function CheckoutPage() {
       const hasFieldErrors = err && (err.customerName || err.contactNumber || err.items);
       if (hasFieldErrors) setErrors(err);
       else if (err && err.status)
-        setErrors({ form: `Server error ${err.status}: ${err.error || err.message || "see the backend terminal"}` });
+        setErrors({ form: `Server error ${err.status}: ${err.error || err.message || "please try again"}` });
       else setErrors({ form: "Could not reach the server. Is the backend running on port 8080?" });
     } finally {
       setLoading(false);
@@ -51,65 +52,91 @@ export default function CheckoutPage() {
 
   if (done)
     return (
-      <div style={{ maxWidth: 560, margin: "2rem auto", padding: 16 }}>
-        <h2>Order request received ✅</h2>
-        <p>
-          Reference #{done.id}. Thank you, {done.customerName}! We will contact
-          you at {done.contactNumber} to confirm your order.
-        </p>
-        <Link to="/">Back to home</Link>
+      <div className="bm-page">
+        <div className="bm-card bm-success">
+          <div className="bm-check">✓</div>
+          <div className="bm-card-title">Order request received</div>
+          <div className="bm-ref">Reference #{done.id}</div>
+          <p>
+            Thank you, {done.customerName}! One of our branches will contact you at{" "}
+            <strong>{done.contactNumber}</strong> to confirm your order.
+          </p>
+          <div className="bm-actions">
+            <Link to="/" className="bm-btn bm-btn-primary">Back to home</Link>
+            <Link to="/products" className="bm-btn bm-btn-secondary">Browse products</Link>
+          </div>
+        </div>
       </div>
     );
 
   return (
-    <form onSubmit={handleSubmit} style={{ maxWidth: 560, margin: "2rem auto", padding: 16 }}>
-      <h2>Checkout</h2>
+    <div className="bm-page">
+      <h1 className="bm-title">Checkout</h1>
+      <p className="bm-sub">Send your order request and our branch will contact you to confirm it.</p>
 
-      <label>Full name</label>
-      <input
-        value={form.customerName}
-        onChange={(e) => setForm({ ...form, customerName: e.target.value })}
-        style={{ width: "100%" }}
-      />
-      {errors.customerName && <p style={{ color: "crimson" }}>{errors.customerName}</p>}
+      <form onSubmit={handleSubmit} noValidate className="bm-grid">
+        <section className="bm-card">
+          <div className="bm-card-title">Your details</div>
 
-      <label>Contact number</label>
-      <input
-        value={form.contactNumber}
-        placeholder="09171234567"
-        onChange={(e) => setForm({ ...form, contactNumber: e.target.value })}
-        style={{ width: "100%" }}
-      />
-      {errors.contactNumber && <p style={{ color: "crimson" }}>{errors.contactNumber}</p>}
+          <div className="bm-field">
+            <label htmlFor="customerName">Full name</label>
+            <input
+              id="customerName"
+              className={`bm-input ${errors.customerName ? "is-error" : ""}`}
+              value={form.customerName}
+              onChange={(e) => setForm({ ...form, customerName: e.target.value })}
+            />
+            {errors.customerName && <p className="bm-error">{errors.customerName}</p>}
+          </div>
 
-      <h3>Order summary</h3>
-      {errors.items && <p style={{ color: "crimson" }}>{errors.items}</p>}
-      <table width="100%">
-        <thead>
-          <tr>
-            <th align="left">Product</th>
-            <th>Qty</th>
-            <th align="right">Price</th>
-            <th align="right">Total</th>
-          </tr>
-        </thead>
-        <tbody>
-          {cart.map((i) => (
-            <tr key={i.productId}>
-              <td>{i.name}</td>
-              <td align="center">{i.quantity}</td>
-              <td align="right">{peso(i.price)}</td>
-              <td align="right">{peso(i.price * i.quantity)}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <h3 style={{ textAlign: "right" }}>Total: {peso(cartTotal(cart))}</h3>
+          <div className="bm-field">
+            <label htmlFor="contactNumber">Contact number</label>
+            <input
+              id="contactNumber"
+              className={`bm-input ${errors.contactNumber ? "is-error" : ""}`}
+              value={form.contactNumber}
+              placeholder="09171234567"
+              onChange={(e) => setForm({ ...form, contactNumber: e.target.value })}
+            />
+            {errors.contactNumber && <p className="bm-error">{errors.contactNumber}</p>}
+          </div>
 
-      {errors.form && <p style={{ color: "crimson" }}>{errors.form}</p>}
-      <button type="submit" disabled={loading}>
-        {loading ? "Submitting..." : "Submit order request"}
-      </button>
-    </form>
+          <p className="bm-note">
+            Payment is not processed online. Our branch will confirm your order by phone.
+          </p>
+        </section>
+
+        <section className="bm-card">
+          <div className="bm-card-title">Order summary</div>
+
+          {errors.items && <div className="bm-alert">{errors.items}</div>}
+
+          {cart.length === 0 ? (
+            <Link to="/products" className="bm-btn bm-btn-secondary">Browse products</Link>
+          ) : (
+            cart.map((i) => (
+              <div className="bm-line" key={i.productId}>
+                <div>
+                  <div className="bm-line-name">{i.name}</div>
+                  <div className="bm-line-meta">{i.quantity} × {peso(i.price)}</div>
+                </div>
+                <div className="bm-num">{peso(i.price * i.quantity)}</div>
+              </div>
+            ))
+          )}
+
+          <div className="bm-total">
+            <span>Total</span>
+            <span className="bm-num">{peso(cartTotal(cart))}</span>
+          </div>
+
+          {errors.form && <div className="bm-alert">{errors.form}</div>}
+
+          <button type="submit" className="bm-btn bm-btn-primary bm-btn-block" disabled={loading}>
+            {loading ? "Submitting..." : "Submit order request"}
+          </button>
+        </section>
+      </form>
+    </div>
   );
 }

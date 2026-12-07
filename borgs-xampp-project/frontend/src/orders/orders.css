@@ -1,0 +1,33 @@
+.form-card { gap: 16px; border-top: 4px solid var(--red); }
+.form-card h2 { font-size: 20px; font-style: italic; }
+.field { display: grid; gap: 6px; }
+.field label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+.field input { padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; }
+.field input:focus { outline: none; border-color: var(--red); box-shadow: 0 0 0 3px rgba(227, 6, 19, .2); }
+.field.bad input { border-color: var(--red); }
+.field-error { margin: 0; color: var(--red); font-size: 13px; font-weight: 600; }
+.note { margin: 0; font-size: 12px; color: #6b6b6b; }
+.alert { background: #fff2f2; border: 1px solid var(--red); color: var(--dark-red); padding: 10px 14px; border-radius: 10px; font-size: 14px; font-weight: 600; }
+.summary .alert { background: #3a0b0b; color: #ffb3b3; }
+.sum-item { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; }
+.sum-item small { display: block; color: #bbb; }
+.login-card { max-width: 420px; margin: 24px auto 0; }
+.admin-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.admin-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn.small { padding: 6px 14px; font-size: 13px; }
+.o-card { border: 1px solid var(--charcoal); border-left: 6px solid var(--charcoal); border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; background: #fff; }
+.o-card.st-PENDING { border-left-color: var(--red); }
+.o-card.st-CONTACTED { border-left-color: var(--black); }
+.o-card.st-COMPLETED { border-left-color: #1a8a3c; }
+.o-card.st-CANCELLED { border-left-color: #9a9a9a; }
+.o-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.o-id { font: 800 14px var(--font-accent); color: var(--red); margin-right: 8px; }
+.o-name { font: italic 800 18px var(--font-heading); }
+.o-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.o-total { font: 800 16px var(--font-accent); color: var(--red); }
+.o-select { padding: 7px 12px; border: 2px solid var(--charcoal); border-radius: 999px; background: #fff; font-weight: 700; font-size: 13px; }
+.o-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px; }
+.o-table th { text-align: left; padding: 6px; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; border-bottom: 2px solid var(--red); }
+.o-table td { padding: 8px 6px; border-bottom: 1px solid var(--line); }
+.o-table .r { text-align: right; }
+.tel { color: var(--red); font-weight: 700; text-decoration: none; }

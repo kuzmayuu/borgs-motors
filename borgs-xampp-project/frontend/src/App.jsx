@@ -1,5 +1,7 @@
 import { createContext, useContext, useEffect, useMemo, useReducer, useState } from "react";
 import { api } from "./api";
+import Checkout from "./orders/Checkout";
+import Admin from "./orders/Admin";
 import "./styles.css";
 
 export const peso = (n) => "₱" + Number(n).toLocaleString("en-PH");
@@ -70,7 +72,7 @@ function Header({ view, go, query, setQuery }) {
         </button>
         <nav className="links" aria-label="Main">
           <button className={view === "catalog" || view === "details" ? "active" : ""} onClick={() => go("catalog")}>Products</button>
-          <button className={view === "cart" ? "active" : ""} onClick={() => go("cart")}>Cart</button>
+          <button className={view === "cart" || view === "checkout" ? "active" : ""} onClick={() => go("cart")}>Cart</button>
         </nav>
         <div className="search">
           <input value={query} onChange={(e) => { setQuery(e.target.value); go("catalog"); }} placeholder="Search parts, brands, sizes…" aria-label="Search products" />
@@ -276,13 +278,25 @@ function Shell() {
       .catch((e) => { setError(e.message); setStatus("error"); });
   }, []);
 
-  const go = (v) => { setView(v); window.scrollTo({ top: 0 }); };
+  const go = (v) => {
+    if (v !== "admin" && window.location.hash === "#admin")
+      window.history.replaceState(null, "", window.location.pathname + window.location.search);
+    setView(v);
+    window.scrollTo({ top: 0 });
+  };
   const open = (id) => { setProductId(id); go("details"); };
   const add = (p, qty = 1) => { dispatch({ type: "add", product: p, qty }); setToast(`${qty > 1 ? qty + " × " : ""}${p.name} added to cart`); };
   useEffect(() => { if (!toast) return; const t = setTimeout(() => setToast(""), 2200); return () => clearTimeout(t); }, [toast]);
 
-  // Repolidon connects here: `items` is the cart (id, name, price, brand, size, qty ...), also saved in localStorage "borgsCart".
-  const checkout = () => alert("Checkout is Repolidon’s module.\nCart handed over:\n" + JSON.stringify(items, null, 2));
+  // Staff open the site with #admin at the end of the address. Nothing on the public site links to it.
+  useEffect(() => {
+    const check = () => { if (window.location.hash === "#admin") setView("admin"); };
+    check();
+    window.addEventListener("hashchange", check);
+    return () => window.removeEventListener("hashchange", check);
+  }, []);
+
+  const checkout = () => go("checkout");
 
   const gate = status === "loading" ? <p className="empty">Loading products…</p>
     : status === "error" ? <div className="error"><strong>Could not load products.</strong><br />{error}<br />Make sure Apache and MySQL are running in XAMPP and db/borgs_db.sql is imported.</div> : null;
@@ -294,6 +308,15 @@ function Shell() {
       {view === "catalog" && !gate && <Catalog products={data.products} brands={data.brands} query={query} onOpen={open} onAdd={add} />}
       {view === "details" && !gate && <Details key={productId} products={data.products} id={productId} onBack={() => go("catalog")} onAdd={add} onOpen={open} />}
       {view === "cart" && <Cart onShop={() => go("catalog")} onCheckout={checkout} />}
+      {view === "checkout" && (
+        <Checkout
+          items={items}
+          onClear={() => dispatch({ type: "clear" })}
+          onBack={() => go("cart")}
+          onShop={() => go("catalog")}
+        />
+      )}
+      {view === "admin" && <Admin onExit={() => go("catalog")} />}
       <Footer />
       {toast && <div className="toast" role="status">{toast}</div>}
     </>
