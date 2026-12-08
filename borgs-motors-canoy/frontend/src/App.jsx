@@ -5,6 +5,7 @@ import Layout from './components/Layout'
 import Home from './pages/Home'
 import About from './pages/About'
 import Branches from './pages/Branches'
+import Services from './pages/Services'
 import NotFound from './pages/NotFound'
 import Catalog from './pages/Catalog'
 import Product from './pages/Product'
@@ -18,7 +19,7 @@ import AdminProducts from './pages/admin/AdminProducts'
 import './repolidon.css'
 
 /* Agreed page names / routes: /, /products, /branches, /about, /cart, /checkout
-   Canoy: Home, About, Branches.
+   Canoy: Home, About, Branches (Contact), Services.
    Go: Catalog (/products), Product (/products/:id), Cart (/cart), CartContext.
    Repolidon: Checkout (/checkout) and the admin area (/admin/login, /admin/orders, /admin/products).
    The admin area is NOT linked from the public navigation: admins type /admin/login. */
@@ -39,6 +40,7 @@ export default function App() {
               <Route index element={<Home />} />
               <Route path="about" element={<About />} />
               <Route path="branches" element={<Branches />} />
+              <Route path="services" element={<Services />} />
               <Route path="products" element={<Catalog />} />
               <Route path="products/:id" element={<Product />} />
               <Route path="cart" element={<Cart />} />

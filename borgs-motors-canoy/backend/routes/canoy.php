@@ -54,3 +54,17 @@ $router->get('/branches', function (): void {
         'hours'   => $r['hours'], // null until the client provides it
     ], $rows));
 });
+
+/** GET /services - repair, reconditioning and overhaul (isMain = true) plus typical jobs (isMain = false). */
+$router->get('/services', function (): void {
+    $rows = Database::connection()
+        ->query('SELECT id, name, description, is_main FROM services ORDER BY is_main DESC, sort_order, id')
+        ->fetchAll();
+
+    json_response(array_map(fn ($r) => [
+        'id'          => (int) $r['id'],
+        'name'        => $r['name'],
+        'description' => $r['description'],
+        'isMain'      => (bool) (int) $r['is_main'],
+    ], $rows));
+});
