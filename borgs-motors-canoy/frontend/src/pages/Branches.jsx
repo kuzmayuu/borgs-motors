@@ -20,20 +20,23 @@ export default function Branches() {
 
   return (
     <main id="content">
-      <h2>Our branches in {business?.city ?? 'Davao City'}</h2>
-      <p className="mut">Visit the branch that is most convenient for you, or contact us using the numbers below.</p>
+      <div className="page-head">
+        <p className="eyebrow">Visit us</p>
+        <h1>Branches &amp; Contact</h1>
+        <p>{branches.length} branches in {business?.city ?? 'Davao City'}. Visit the one that is most convenient for you, or contact us using the numbers below.</p>
+      </div>
 
       {business && (
         <div className="card">
-          <b>Contact us</b>
+          <h3>Contact us</h3>
           <div className="btn-row" style={{ margin: '10px 0' }}>
             {business.contacts.map((c) => (
-              <a key={c.id} className="btn alt" href={telHref(c.number)}>📞 {c.number} ({c.carrier})</a>
+              <a key={c.id} className="btn alt" href={telHref(c.number)}>{c.number} ({c.carrier})</a>
             ))}
           </div>
           <p className="mut">
-            ✉️ <a href={`mailto:${business.email}`}>{business.email}</a> ·{' '}
-            👍 <a href={business.facebookUrl} target="_blank" rel="noopener noreferrer">{business.facebookName}</a>
+            <a href={`mailto:${business.email}`}>{business.email}</a> ·{' '}
+            <a href={business.facebookUrl} target="_blank" rel="noopener noreferrer">{business.facebookName}</a>
           </p>
         </div>
       )}
@@ -48,14 +51,14 @@ export default function Branches() {
             <iframe className="map" title={`Map of ${b.area} branch`} loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade" src={mapEmbedUrl(b.name, b.address)} />
             <ul className="info">
-              <li><span>📍 Address</span><strong>{b.address}</strong></li>
+              <li><span>Address</span><strong>{b.address}</strong></li>
               <li>
-                <span>🕘 Hours</span>
+                <span>Hours</span>
                 {b.hours ? <strong>{b.hours}</strong> : <em className="mut">To be confirmed</em>}
               </li>
             </ul>
             {b.mapUrl && (
-              <a className="btn" href={b.mapUrl} target="_blank" rel="noopener noreferrer">📌 Open in Google Maps</a>
+              <a className="btn" href={b.mapUrl} target="_blank" rel="noopener noreferrer">Open in Google Maps</a>
             )}
           </Reveal>
         ))}
