@@ -46,3 +46,17 @@ export const updateAdminOrder = (id, fields) => api.put(`/admin/orders/${id}`, f
 // resolves to { data: [...products], meta: { total, page, pages, per_page } }
 export const getAdminProducts = (params) => api.get('/admin/products', { params }).then((r) => r.data)
 export const updateAdminProduct = (id, fields) => api.put(`/admin/products/${id}`, fields).then((r) => r.data.data)
+
+/* ---- payments + receipts (admin) ---- */
+// fields: { method: 'cash' | 'ewallet', amount_tendered?, reference_no? } -> receipt
+export const payOrder = (id, fields) => api.post(`/admin/orders/${id}/payment`, fields).then((r) => r.data.data)
+export const getOrderReceipt = (id) => api.get(`/admin/orders/${id}/receipt`).then((r) => r.data.data)
+export const getReceipt = (code) => api.get(`/admin/receipts/${encodeURIComponent(code)}`).then((r) => r.data.data)
+
+/* ---- inventory + low-stock alerts (admin) ---- */
+// resolves to { data: [...products], meta: { total, page, pages, per_page } }
+export const getStock = (params) => api.get('/admin/stock', { params }).then((r) => r.data)
+export const getStockAlerts = () => api.get('/admin/stock/alerts').then((r) => r.data.data)
+export const resolveStockAlert = (id) => api.put(`/admin/stock/alerts/${id}/resolve`, {}).then((r) => r.data.data)
+export const setStockThreshold = (productId, value) =>
+  api.put(`/admin/stock/${productId}/threshold`, { low_stock_threshold: value }).then((r) => r.data.data)

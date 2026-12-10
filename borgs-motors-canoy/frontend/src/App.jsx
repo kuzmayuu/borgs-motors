@@ -16,12 +16,15 @@ import AdminLayout from './pages/admin/AdminLayout'
 import AdminLogin from './pages/admin/Login'
 import AdminOrders from './pages/admin/AdminOrders'
 import AdminProducts from './pages/admin/AdminProducts'
+import AdminInventory from './pages/admin/AdminInventory'
+import AdminReceipt from './pages/admin/AdminReceipt'
 import './repolidon.css'
 
 /* Agreed page names / routes: /, /products, /branches, /about, /cart, /checkout
    Canoy: Home, About, Branches (Contact), Services.
    Go: Catalog (/products), Product (/products/:id), Cart (/cart), CartContext.
-   Repolidon: Checkout (/checkout) and the admin area (/admin/login, /admin/orders, /admin/products).
+   Repolidon: Checkout (/checkout) and the admin area (/admin/login, /admin/orders, /admin/products,
+   /admin/inventory, /admin/receipts/:code).
    The admin area is NOT linked from the public navigation: admins type /admin/login. */
 
 /** Shared layout with the real cart count in the header (Go). */
@@ -55,6 +58,8 @@ export default function App() {
                 <Route index element={<Navigate to="orders" replace />} />
                 <Route path="orders" element={<AdminOrders />} />
                 <Route path="products" element={<AdminProducts />} />
+                <Route path="inventory" element={<AdminInventory />} />
+                <Route path="receipts/:code" element={<AdminReceipt />} />
               </Route>
             </Route>
           </Routes>
