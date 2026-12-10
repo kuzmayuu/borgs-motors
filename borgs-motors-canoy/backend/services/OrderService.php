@@ -108,11 +108,16 @@ final class OrderService
     /** Admin edits: status, customer_name, contact_number (any of them). */
     public function update(int $id, array $b): Order
     {
+        $current = $this->requireOrder($id);
         $changes = [];
         $errors = [];
         if (array_key_exists('status', $b)) {
             if (!is_string($b['status']) || !in_array($b['status'], Order::STATUSES, true)) {
                 $errors['status'] = 'Status must be one of: ' . implode(', ', Order::STATUSES) . '.';
+            } elseif ($b['status'] !== $current->status && $b['status'] === 'completed') {
+                $errors['status'] = 'An order is completed by taking payment.';
+            } elseif ($b['status'] !== $current->status && $current->status === 'completed') {
+                $errors['status'] = 'A paid order cannot be changed.';
             } else {
                 $changes['status'] = $b['status'];
             }
