@@ -26,7 +26,7 @@ Classes load automatically (`core/Autoload.php`): a class named `ProductReposito
 |---|---|---|---|---|---|
 | Canoy | `canoy.php` | `BusinessController` | `BusinessService` | `BusinessInfo`, `ContactNumber`, `Branch`, `ShopService` repositories | `BusinessInfo`, `ContactNumber`, `Branch`, `ShopService` |
 | Go | `go.php` | `ProductController`, `CartController` | `CatalogService` | `Product`, `Category`, `Brand` repositories | `Product`, `Category`, `Brand` |
-| Repolidon | `repolidon.php` | `OrderController`, `AdminAuthController`, `AdminOrderController`, `AdminProductController` | `OrderService`, `AuthService`, `AdminProductService` | `Order`, `Admin` repositories (+ `ProductRepository` admin methods) | `Order`, `OrderItem`, `Admin` |
+| Repolidon | `repolidon.php` | `OrderController`, `AdminAuthController`, `AdminOrderController`, `AdminProductController`, `AdminPaymentController`, `AdminStockController` | `OrderService`, `AuthService`, `AdminProductService`, `PaymentService`, `StockService` | `Order`, `Admin`, `Payment`, `Stock` repositories (+ `ProductRepository` admin methods) | `Order`, `OrderItem`, `Admin`, `Payment` |
 
 ## Adding an endpoint
 
@@ -38,6 +38,6 @@ Classes load automatically (`core/Autoload.php`): a class named `ProductReposito
 
 ## Database import order (phpMyAdmin)
 
-1. `borgs_db.sql` 2. `go_products.sql` 3. `repolidon_orders.sql` 4. `canoy_services.sql`
+1. `borgs_db.sql` 2. `go_products.sql` 3. `repolidon_orders.sql` 4. `repolidon_payments.sql` 5. `canoy_services.sql`
 
 Admin account: `C:\xampp\php\php.exe C:\xampp\htdocs\borgs-api\scripts\create_admin.php <username>`
