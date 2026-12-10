@@ -3,7 +3,9 @@ import { Link } from 'react-router-dom'
 import { useCart } from '../CartContext'
 import { errorMessage, placeOrder } from '../repolidonApi'
 
-const PHONE = /^(09|\+639)\d{9}$/
+const PHONE = /^09\d{9}$/ // exactly 11 digits, starting with 09
+const NAME = /^[\p{L}\p{M}][\p{L}\p{M}\s.'’-]*$/u // letters, spaces and . ' ’ - only (no numbers)
+const NAME_CHARS = /[^\p{L}\p{M}\s.'’-]/gu
 const peso = (n) =>
   '₱' + Number(n || 0).toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
 
@@ -24,8 +26,11 @@ export default function Checkout() {
     const cleanPhone = phone.replace(/[\s\-()]+/g, '')
     if (!cleanName) e.customerName = 'Please enter your name.'
     else if (cleanName.length < 2) e.customerName = 'Name is too short.'
+    else if (!NAME.test(cleanName) || (cleanName.match(/\p{L}/gu) || []).length < 2) {
+      e.customerName = 'Name can only have letters, spaces and . \' - (no numbers).'
+    }
     if (!cleanPhone) e.contactNumber = 'Please enter your contact number.'
-    else if (!PHONE.test(cleanPhone)) e.contactNumber = 'Enter a valid mobile number, like 09171234567.'
+    else if (!PHONE.test(cleanPhone)) e.contactNumber = 'Enter an 11-digit mobile number starting with 09, like 09171234567.'
     if (items.length === 0) e.items = 'Your cart is empty. Add a product first.'
     return e
   }
@@ -108,7 +113,7 @@ export default function Checkout() {
           <label className="rp-field">
             <span>Full name</span>
             <input
-              type="text" value={name} onChange={(e) => setName(e.target.value)}
+              type="text" value={name} onChange={(e) => setName(e.target.value.replace(NAME_CHARS, ''))} // numbers cannot be typed
               autoComplete="name" maxLength={120} aria-invalid={!!errors.customerName}
             />
             {errors.customerName && <small className="rp-error">{errors.customerName}</small>}
@@ -117,8 +122,9 @@ export default function Checkout() {
           <label className="rp-field">
             <span>Contact number</span>
             <input
-              type="tel" value={phone} onChange={(e) => setPhone(e.target.value)}
-              autoComplete="tel" placeholder="09171234567" maxLength={20} aria-invalid={!!errors.contactNumber}
+              type="tel" inputMode="numeric" value={phone}
+              onChange={(e) => setPhone(e.target.value.replace(/\D/g, '').slice(0, 11))} // digits only, 11 at most
+              autoComplete="tel" placeholder="09171234567" maxLength={11} aria-invalid={!!errors.contactNumber}
             />
             {errors.contactNumber && <small className="rp-error">{errors.contactNumber}</small>}
           </label>
