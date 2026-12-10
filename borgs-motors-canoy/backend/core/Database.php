@@ -20,4 +20,10 @@ final class Database
         }
         return self::$pdo;
     }
+
+    /** Quick check that the database answers (used by GET /health). */
+    public static function ping(): void
+    {
+        self::connection()->query('SELECT 1');
+    }
 }
