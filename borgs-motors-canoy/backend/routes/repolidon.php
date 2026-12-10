@@ -21,6 +21,15 @@ declare(strict_types=1);
  *   GET  /admin/products        ?search= &visibility=all|shown|hidden &page=   (20 per page)
  *   PUT  /admin/products/{id}   { name?, price?, stock?, shown? }
  *
+ * ADMIN ONLY, payments and stock (tables: backend/database/repolidon_payments.sql)
+ *   POST /admin/orders/{id}/payment        { method: 'cash'|'ewallet', amount_tendered?, reference_no? } -> receipt
+ *   GET  /admin/orders/{id}/receipt        the receipt of a paid order
+ *   GET  /admin/receipts/{code}            a receipt by its transaction code (TXN-YYYYMMDD-####)
+ *   GET  /admin/stock                      ?search= &filter=all|low &page=   (20 per page)
+ *   GET  /admin/stock/alerts               open low-stock alerts
+ *   PUT  /admin/stock/alerts/{id}/resolve
+ *   PUT  /admin/stock/{id}/threshold       { low_stock_threshold }
+ *
  * @var Router $router
  */
 
@@ -36,3 +45,12 @@ $router->put('/admin/orders/{id}', fn (array $p) => (new AdminOrderController())
 
 $router->get('/admin/products',      fn () => (new AdminProductController())->index());
 $router->put('/admin/products/{id}', fn (array $p) => (new AdminProductController())->update($p));
+
+$router->post('/admin/orders/{id}/payment', fn (array $p) => (new AdminPaymentController())->store($p));
+$router->get('/admin/orders/{id}/receipt',  fn (array $p) => (new AdminPaymentController())->receiptForOrder($p));
+$router->get('/admin/receipts/{code}',      fn (array $p) => (new AdminPaymentController())->receipt($p));
+
+$router->get('/admin/stock',                           fn () => (new AdminStockController())->inventory());
+$router->get('/admin/stock/alerts',                    fn () => (new AdminStockController())->alerts());
+$router->put('/admin/stock/alerts/{id}/resolve',       fn (array $p) => (new AdminStockController())->resolve($p));
+$router->put('/admin/stock/{id}/threshold',            fn (array $p) => (new AdminStockController())->threshold($p));
