@@ -13,7 +13,7 @@ if (PHP_SAPI !== 'cli') {
     exit('Command line only.');
 }
 
-require __DIR__ . '/../src/Database.php';
+require __DIR__ . '/../core/Autoload.php';
 
 $username = trim((string) ($argv[1] ?? ''));
 if ($username === '' || strlen($username) > 50) {
@@ -26,9 +26,6 @@ if (strlen($password) < 8) {
     exit("Use a password with at least 8 characters.\n");
 }
 
-Database::connection()->prepare(
-    'INSERT INTO admins (username, password_hash) VALUES (?, ?)
-     ON DUPLICATE KEY UPDATE password_hash = VALUES(password_hash)'
-)->execute([$username, password_hash($password, PASSWORD_DEFAULT)]);
+(new AdminRepository(Database::connection()))->save($username, password_hash($password, PASSWORD_DEFAULT));
 
 echo "Admin '$username' saved.\n";

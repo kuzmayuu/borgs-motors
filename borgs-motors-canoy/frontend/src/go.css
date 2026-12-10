@@ -13,7 +13,7 @@
 }
 .wrap h1,.wrap h2,.wrap h3{font-family:var(--font-heading);font-weight:800;color:var(--black)}
 .wrap h1{font-style:italic;text-transform:uppercase;font-size:clamp(1.6rem,4vw,2.2rem);letter-spacing:.5px;margin:4px 0 16px}
-.wrap h1::before{content:"//";color:var(--red);margin-right:10px;letter-spacing:-2px}
+.wrap h1::before,.wrap h2::before{content:none}
 .wrap h2{font-style:italic;text-transform:uppercase}
 .wrap h2::after{background:var(--red)}
 .wrap a{color:var(--charcoal)}
