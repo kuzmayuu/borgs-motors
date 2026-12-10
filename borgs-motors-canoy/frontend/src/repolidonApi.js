@@ -3,7 +3,7 @@ import axios from 'axios'
 /* Repolidon's API calls (checkout + admin). Same base URL as api.js, but it sends the admin login cookie.
    Open the site at http://localhost:5173 (not 127.0.0.1) so the cookie is sent. */
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL ?? 'http://localhost/borgs-api',
+  baseURL: import.meta.env.VITE_API_URL ?? 'http://localhost:8080/borgs-api',
   timeout: 10000,
   withCredentials: true,
 })
@@ -28,7 +28,7 @@ api.interceptors.response.use(
 
 export function errorMessage(e, fallback = 'Something went wrong. Please try again.') {
   if (e?.response) return e.response.data?.message || fallback
-  return 'Cannot reach the server. Is XAMPP (Apache + MySQL) running?'
+  return 'Cannot reach the server. Is the Spring Boot backend running, and MySQL started in XAMPP?'
 }
 
 /* ---- public ---- */

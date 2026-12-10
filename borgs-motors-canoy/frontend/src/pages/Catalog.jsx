@@ -55,7 +55,7 @@ export default function Catalog() {
       </aside>
       <section>
         <h1>Products {res.meta && <small className="muted">({res.meta.total})</small>}</h1>
-        {state === 'error' && <p className="error">Could not load products. Check that XAMPP Apache and MySQL are running.</p>}
+        {state === 'error' && <p className="error">Could not load products. Check that the Spring Boot backend is running and MySQL is started in XAMPP.</p>}
         {state === 'loading' && <div className="grid">{Array.from({ length: 6 }, (_, i) => <div key={i} className="card skeleton" />)}</div>}
         {state === 'done' && res.data.length === 0 && <p className="muted">No products match your filters. Try clearing them.</p>}
         {state === 'done' && <div className="grid">{res.data.map((p) => <ProductCard key={p.id} p={p} />)}</div>}
