@@ -168,16 +168,23 @@ final class OrderService
             return 'Please enter your name.';
         }
         $len = mb_strlen($name);
-        return ($len < 2 || $len > 120) ? 'Name must be 2 to 120 characters.' : null;
+        if ($len < 2 || $len > 120) {
+            return 'Name must be 2 to 120 characters.';
+        }
+        // Letters (any language), spaces and . ' ’ - only. No numbers or other symbols, and at least 2 letters.
+        if (!preg_match('/^[\p{L}\p{M}][\p{L}\p{M}\s.\'’-]*$/u', $name) || preg_match_all('/\p{L}/u', $name) < 2) {
+            return 'Name can only have letters, spaces and . \' - (no numbers).';
+        }
+        return null;
     }
 
-    /** Philippine mobile numbers: 09XXXXXXXXX or +639XXXXXXXXX. */
+    /** Philippine mobile numbers: exactly 11 digits, starting with 09 (09XXXXXXXXX). */
     public static function phoneError(string $phone): ?string
     {
         if ($phone === '') {
             return 'Please enter your contact number.';
         }
-        return preg_match('/^(09|\+639)\d{9}$/', $phone) ? null : 'Enter a valid mobile number, like 09171234567.';
+        return preg_match('/^09\d{9}$/', $phone) ? null : 'Enter an 11-digit mobile number starting with 09, like 09171234567.';
     }
 
     /** BM-20261207-K7P4TX (no 0/O/1/I so it is easy to read out over the phone). */
