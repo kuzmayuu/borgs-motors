@@ -28,6 +28,7 @@ export default function AdminLayout() {
         <nav className="rp-admin-nav" aria-label="Admin">
           <NavLink to="/admin/orders" className={({ isActive }) => (isActive ? 'on' : '')}>Orders</NavLink>
           <NavLink to="/admin/products" className={({ isActive }) => (isActive ? 'on' : '')}>Products</NavLink>
+          <NavLink to="/admin/bookings" className={({ isActive }) => (isActive ? 'on' : '')}>Bookings</NavLink>
           <NavLink to="/admin/inventory" className={({ isActive }) => (isActive ? 'on' : '')}>
             Inventory{alerts.length > 0 && <span className="rp-pill" aria-label={`${alerts.length} low-stock alerts`}>{alerts.length}</span>}
           </NavLink>

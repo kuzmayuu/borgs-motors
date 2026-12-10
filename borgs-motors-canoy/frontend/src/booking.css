@@ -1,0 +1,32 @@
+/* Service Booking (Canoy): forms, time slots, status badges */
+.bk-form{display:grid;gap:18px}
+.bk-section{background:#fff;border:1px solid var(--charcoal);border-radius:12px;padding:18px}
+.bk-section h3{margin:0 0 12px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+.bk-num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font:800 .8rem var(--font-accent)}
+.bk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.bk-field{display:flex;flex-direction:column;gap:5px;font-size:.88rem;font-weight:600}
+.bk-field input,.bk-field select,.bk-field textarea{font:500 .95rem var(--font-body);padding:10px 12px;border:1px solid #bbb;border-radius:8px;background:#fff;color:var(--charcoal);width:100%}
+.bk-field textarea{min-height:80px;resize:vertical}
+.bk-field input:focus,.bk-field select:focus,.bk-field textarea:focus{outline:2px solid var(--red);border-color:var(--red)}
+.bk-field small{font-weight:500;color:var(--mut)}
+.bk-error{color:var(--dark-red);font-weight:600;font-size:.82rem}
+.bk-alert{background:#fde8ea;border:1px solid var(--red);border-radius:10px;padding:12px 14px;color:var(--dark-red);font-weight:600}
+.bk-slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px;margin-top:6px}
+.bk-slot{font:700 .85rem var(--font-body);padding:10px 6px;border-radius:10px;border:2px solid var(--charcoal);background:#fff;color:var(--charcoal);cursor:pointer;line-height:1.25}
+.bk-slot small{display:block;font-weight:500;font-size:.7rem;color:var(--mut)}
+.bk-slot:hover:not(:disabled){border-color:var(--red)}
+.bk-slot[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.bk-slot[aria-pressed="true"] small{color:#ffd7da}
+.bk-slot:disabled{background:#eee;border-color:#ddd;color:#999;cursor:not-allowed}
+.bk-done{text-align:center;max-width:620px;margin:0 auto}
+.bk-done h2::before{content:none}
+.bk-check{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--red);color:#fff;margin-bottom:6px}
+.bk-ref{font:800 clamp(1.6rem,6vw,2.4rem) var(--font-accent);letter-spacing:.12em;color:var(--red);margin:4px 0 14px}
+.bk-done .info{text-align:left}
+.bk-status{display:inline-block;font:700 .72rem var(--font-accent);text-transform:uppercase;letter-spacing:.04em;padding:4px 10px;border-radius:999px}
+.bk-pending{background:#fff3cd;color:#7a5d00}
+.bk-confirmed{background:#dff5e3;color:#1a7f37}
+.bk-completed{background:#e6e6e6;color:#2a2a2a}
+.bk-cancelled{background:#fde8ea;color:#8B0000}
+.bk-track{max-width:640px}
+.bk-help{margin:0;color:var(--mut);font-size:.9rem}
