@@ -6,6 +6,8 @@ import Home from './pages/Home'
 import About from './pages/About'
 import Branches from './pages/Branches'
 import Services from './pages/Services'
+import BookService from './pages/BookService'
+import TrackBooking from './pages/TrackBooking'
 import NotFound from './pages/NotFound'
 import Catalog from './pages/Catalog'
 import Product from './pages/Product'
@@ -16,6 +18,7 @@ import AdminLayout from './pages/admin/AdminLayout'
 import AdminLogin from './pages/admin/Login'
 import AdminOrders from './pages/admin/AdminOrders'
 import AdminProducts from './pages/admin/AdminProducts'
+import AdminBookings from './pages/admin/AdminBookings'
 import AdminInventory from './pages/admin/AdminInventory'
 import AdminReceipt from './pages/admin/AdminReceipt'
 import './repolidon.css'
@@ -44,6 +47,8 @@ export default function App() {
               <Route path="about" element={<About />} />
               <Route path="branches" element={<Branches />} />
               <Route path="services" element={<Services />} />
+              <Route path="book" element={<BookService />} />
+              <Route path="book/track" element={<TrackBooking />} />
               <Route path="products" element={<Catalog />} />
               <Route path="products/:id" element={<Product />} />
               <Route path="cart" element={<Cart />} />
@@ -58,6 +63,7 @@ export default function App() {
                 <Route index element={<Navigate to="orders" replace />} />
                 <Route path="orders" element={<AdminOrders />} />
                 <Route path="products" element={<AdminProducts />} />
+                <Route path="bookings" element={<AdminBookings />} />
                 <Route path="inventory" element={<AdminInventory />} />
                 <Route path="receipts/:code" element={<AdminReceipt />} />
               </Route>

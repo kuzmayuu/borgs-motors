@@ -31,6 +31,7 @@ export default function Services() {
             <span className="svc-ic"><Icon name={ICONS[i % ICONS.length]} size={28} /></span>
             <h3>{s.name}</h3>
             <p className="mut">{s.description}</p>
+            <Link className="btn" to={`/book?service=${s.id}`}>Book this service</Link>
           </Reveal>
         ))}
       </div>
@@ -50,7 +51,8 @@ export default function Services() {
           <p>Visit or call any of our branches. Our staff will confirm what your motorcycle needs.</p>
         </div>
         <div className="btn-row">
-          <Link className="btn" to="/branches">Find a Branch</Link>
+          <Link className="btn" to="/book">Book a Service</Link>
+          <Link className="btn dark" to="/branches">Find a Branch</Link>
           {phone && <a className="btn dark" href={telHref(phone.number)}><Icon name="phone" size={16} /> {phone.number}</a>}
         </div>
       </Reveal>

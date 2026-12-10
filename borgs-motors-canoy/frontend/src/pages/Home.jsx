@@ -85,7 +85,10 @@ export default function Home() {
           <div>
             <h2>Motorcycle <span>Repair &amp; Service</span></h2>
             <p>Keep your ride in top condition.</p>
-            <Link className="btn" to="/services">Our Services <Icon name="arrow" size={18} /></Link>
+            <div className="btn-row">
+              <Link className="btn" to="/book">Book a Service <Icon name="arrow" size={18} /></Link>
+              <Link className="btn dark" to="/services">Our Services</Link>
+            </div>
           </div>
           {jobs.length > 0 && (
             <ul className="checks">

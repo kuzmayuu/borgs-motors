@@ -94,6 +94,8 @@ export default function Layout({ cartCount = 0 }) {
             <Link to="/">Home</Link>
             <Link to="/products">Products</Link>
             <Link to="/services">Services</Link>
+            <Link to="/book">Book a Service</Link>
+            <Link to="/book/track">Track Booking</Link>
             <Link to="/about">About</Link>
             <Link to="/branches">Contact</Link>
           </div>

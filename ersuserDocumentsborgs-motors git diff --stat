@@ -1,0 +1,13 @@
+warning: in the working copy of 'borgs-motors-canoy/backend/src/main/java/com/borgsmotors/repository/BranchRepository.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'borgs-motors-canoy/frontend/src/App.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'borgs-motors-canoy/frontend/src/components/Layout.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'borgs-motors-canoy/frontend/src/pages/Home.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'borgs-motors-canoy/frontend/src/pages/Services.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'borgs-motors-canoy/frontend/src/pages/admin/AdminLayout.jsx', LF will be replaced by CRLF the next time Git touches it
+ .../java/com/borgsmotors/repository/BranchRepository.java     | 11 [32m+++++++++++[m
+ borgs-motors-canoy/frontend/src/App.jsx                       |  6 [32m++++++[m
+ borgs-motors-canoy/frontend/src/components/Layout.jsx         |  2 [32m++[m
+ borgs-motors-canoy/frontend/src/pages/Home.jsx                |  5 [32m++++[m[31m-[m
+ borgs-motors-canoy/frontend/src/pages/Services.jsx            |  4 [32m+++[m[31m-[m
+ borgs-motors-canoy/frontend/src/pages/admin/AdminLayout.jsx   |  1 [32m+[m
+ 6 files changed, 27 insertions(+), 2 deletions(-)
