@@ -4,7 +4,7 @@ export default function ApiMessage({ loading, error }) {
     <main id="content">
       {error ? (
         <p className="notice">
-          Could not load the data. Make sure XAMPP Apache and MySQL are running and the borgs-api folder is in htdocs, then refresh.
+          Could not load the data. Make sure the Spring Boot backend is running and MySQL is started in XAMPP, then refresh.
         </p>
       ) : (
         <p className="mut">{loading === false ? 'Nothing to show.' : 'Loading...'}</p>

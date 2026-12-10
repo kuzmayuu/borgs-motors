@@ -20,7 +20,7 @@ async function req(promise) {
     return data
   } catch (e) {
     if (e.response) throw new Error(e.response.data?.message || e.response.data?.error || `Request failed (${e.response.status})`)
-    if (e.request) throw new Error('Cannot reach the server. Is Apache running in XAMPP?')
+    if (e.request) throw new Error('Cannot reach the server. Is the Spring Boot backend running?')
     throw e
   }
 }

@@ -1,8 +1,8 @@
 import axios from 'axios'
 
-/** Shared Axios instance for the PHP API running on XAMPP Apache. */
+/** Shared Axios instance for the Spring Boot API (backend folder, port 8080). */
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL ?? 'http://localhost/borgs-api',
+  baseURL: import.meta.env.VITE_API_URL ?? 'http://localhost:8080/borgs-api',
   timeout: 10000,
 })
 
